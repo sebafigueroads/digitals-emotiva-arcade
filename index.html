@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B0A0C">
+<title>EMOTIVA EXPERIENCE ARCADE · Suite digital de team building</title>
+<meta name="description" content="Propuesta Digitals para Emotiva: 3 juegos web brandeados basados en sus dinámicas reales — Virus Omega, CSI y Nexus 2341 — con la metodología INFINITI integrada.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#E01E2E; --rojo-hi:#FF4D5A; --rojo-marca:#B01220; --rojo-deep:#5E0810;
+  --neg:#0B0A0C; --neg2:#141216; --linea:rgba(224,30,46,.18);
+  --tx:#F2EFF0; --tx2:#9A9498; --blanco:#fff;
+  --fa:'Anton',sans-serif; --f:'Archivo',sans-serif; --fm:'Space Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);background:var(--neg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;
+  background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);background-size:26px 26px}
+.ctn{max-width:1100px;margin:0 auto;padding:0 22px}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--fa);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+
+.top{padding:26px 0 0;display:flex;align-items:center;justify-content:center;gap:12px}
+.logo-pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--fm);font-size:.72rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--tx2);border:1px solid var(--linea);border-radius:99px;padding:9px 18px}
+.logo-pill .dot{width:14px;height:14px;border-radius:4px;background:var(--rojo-marca);display:grid;place-items:center}
+.logo-pill .dot::after{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
+.logo-pill b{color:var(--rojo-hi)}
+
+.hero{text-align:center;padding:44px 0 20px}
+.hero h1{font-size:clamp(3rem,10vw,7rem);color:var(--blanco)}
+.hero h1 span{color:var(--rojo)}
+.hero .sub{font-family:var(--fm);font-size:clamp(.72rem,2vw,.85rem);letter-spacing:.24em;text-transform:uppercase;color:var(--tx2);margin-top:16px}
+.hero .lede{max-width:640px;margin:22px auto 0;color:var(--tx2);font-size:1.02rem}
+.hero .lede b{color:var(--tx)}
+
+.marquee{margin:36px 0 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);overflow:hidden;padding:12px 0;background:rgba(224,30,46,.05)}
+.marquee .in{display:flex;gap:38px;white-space:nowrap;font-family:var(--fm);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--tx2);
+  animation:mq 26s linear infinite;width:max-content}
+.marquee .in b{color:var(--rojo-hi)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .in{animation:none}}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:48px 0 8px}
+@media(max-width:840px){.grid{grid-template-columns:1fr}}
+.opt{position:relative;display:block;background:var(--neg2);border:1px solid var(--linea);border-radius:22px;padding:30px 26px;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
+.opt:hover{transform:translateY(-6px);border-color:var(--rojo);box-shadow:0 30px 70px -30px rgba(224,30,46,.5)}
+.opt .num{position:absolute;top:18px;right:20px;font-family:var(--fm);font-size:.7rem;color:var(--rojo-hi);letter-spacing:.18em}
+.opt .ico{font-size:2.6rem;line-height:1;margin-bottom:18px;display:block;filter:drop-shadow(0 8px 16px rgba(224,30,46,.35))}
+.opt h3{font-size:1.9rem;color:var(--blanco);margin-bottom:4px}
+.opt h3 em{font-style:normal;color:var(--rojo)}
+.opt .din{font-family:var(--fm);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rojo-hi);margin-bottom:12px;display:block}
+.opt p{font-size:.92rem;color:var(--tx2);margin-bottom:20px;min-height:66px}
+.opt .go{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:.92rem;color:var(--neg);background:var(--rojo);padding:12px 22px;border-radius:11px;transition:background .2s}
+.opt:hover .go{background:var(--rojo-hi)}
+.opt .mech{margin-top:16px;padding-top:14px;border-top:1px dashed var(--linea);font-family:var(--fm);font-size:.64rem;letter-spacing:.1em;color:var(--tx2);text-transform:uppercase}
+
+.metho{padding:56px 0;margin-top:34px;border-top:1px solid var(--linea)}
+.metho .k{font-family:var(--fm);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--rojo-hi);text-align:center;display:block;margin-bottom:12px}
+.metho h2{font-size:clamp(1.9rem,5vw,3rem);text-align:center;color:var(--blanco);margin-bottom:10px}
+.metho .sub{text-align:center;color:var(--tx2);max-width:600px;margin:0 auto 34px;font-size:.96rem}
+.pil{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:840px){.pil{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.pil{grid-template-columns:1fr}}
+.pi{background:var(--neg2);border:1px solid var(--linea);border-radius:16px;padding:22px}
+.pi b{font-family:var(--fa);font-size:1.5rem;color:var(--rojo);display:block;margin-bottom:8px;text-transform:uppercase;font-weight:400}
+.pi h4{font-size:.95rem;color:var(--blanco);margin-bottom:6px}
+.pi p{font-size:.82rem;color:var(--tx2)}
+
+.uso{padding:10px 0 56px}
+.uso .box{background:linear-gradient(120deg,var(--rojo-deep),var(--rojo-marca));border-radius:24px;padding:44px 36px;text-align:center;position:relative;overflow:hidden}
+.uso .box::after{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 88% 8%,rgba(255,255,255,.14),transparent 60%)}
+.uso h2{font-size:clamp(1.8rem,4.6vw,2.8rem);color:#fff;position:relative;margin-bottom:12px}
+.uso p{color:#FFD9DD;max-width:640px;margin:0 auto 8px;position:relative;font-size:.95rem}
+.uso .usos{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px;position:relative}
+.uso .usos span{font-family:var(--fm);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.14);color:#fff;padding:8px 14px;border-radius:99px}
+
+footer{padding:30px 0 44px;border-top:1px solid var(--linea);text-align:center;font-family:var(--fm);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)}
+footer b{color:var(--rojo-hi)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <span class="logo-pill"><span class="dot"></span>DIGITALS × <b>EMOTIVA</b> · THE EXPERIENCE LAB</span>
+</div>
+
+<section class="hero"><div class="ctn">
+  <h1>EXPERIENCE <span>ARCADE</span></h1>
+  <div class="sub">SUITE DIGITAL DE TEAM BUILDING · 3 JUEGOS JUGABLES</div>
+  <p class="lede">Las dinámicas de Emotiva, convertidas en <b>juegos web brandeados</b>: para calentar equipos antes del evento presencial, activar campañas, o vivir la experiencia online. Cada juego termina en <b>Introspección</b> — el 4º pilar de INFINITI® — con una pregunta de reflexión para el equipo.</p>
+</div></section>
+
+<div class="marquee"><div class="in">
+  <span>EXPERIENCIAS INMERSIVAS <b>■</b></span><span>TEAM BUILDING <b>■</b></span><span>ONLINE Y PRESENCIAL <b>■</b></span><span>ACTIVIDADES MEMORABLES <b>■</b></span>
+  <span>EXPERIENCIAS INMERSIVAS <b>■</b></span><span>TEAM BUILDING <b>■</b></span><span>ONLINE Y PRESENCIAL <b>■</b></span><span>ACTIVIDADES MEMORABLES <b>■</b></span>
+</div></div>
+
+<div class="ctn"><div class="grid">
+
+  <a class="opt" href="virus-omega.html">
+    <span class="num">EXP · 01</span>
+    <span class="ico">🧬</span>
+    <span class="din">Basado en la dinámica VIRUS OMEGA</span>
+    <h3>VIRUS <em>OMEGA</em></h3>
+    <p>El brote avanza celda a celda. Levanta barreras de contención antes de que se propague y salva a la mayor población posible. La inteligencia colectiva supera a la individual.</p>
+    <span class="go">JUGAR →</span>
+    <div class="mech">ESTRATEGIA EN TIEMPO REAL · 3 OLEADAS · TÁCTIL + MOUSE</div>
+  </a>
+
+  <a class="opt" href="csi-evidencias.html">
+    <span class="num">EXP · 02</span>
+    <span class="ico">🔍</span>
+    <span class="din">Basado en la dinámica CSI</span>
+    <h3>CSI · <em>EVIDENCIAS</em></h3>
+    <p>Una escena, cinco evidencias ocultas y un reloj en contra. Encuéntralas, arma el caso y señala al sospechoso correcto. Resolver el misterio es un trabajo de equipo.</p>
+    <span class="go">JUGAR →</span>
+    <div class="mech">OBSERVACIÓN + DEDUCCIÓN · 3 CASOS · TÁCTIL + MOUSE</div>
+  </a>
+
+  <a class="opt" href="nexus-2341.html">
+    <span class="num">EXP · 03</span>
+    <span class="ico">🛰️</span>
+    <span class="din">Basado en la dinámica NEXUS 2341</span>
+    <h3>NEXUS <em>2341</em></h3>
+    <p>Año 2341: la estación falla y solo la secuencia exacta la estabiliza. Memoriza los protocolos de las consolas y repítelos sin errores. El futuro depende de lo que hacemos como equipo.</p>
+    <span class="go">JUGAR →</span>
+    <div class="mech">MEMORIA + PRECISIÓN · SECUENCIAS CRECIENTES · TÁCTIL + MOUSE</div>
+  </a>
+
+</div>
+
+<div style="padding:0 0 8px">
+  <a class="opt" href="torneo.html" style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-color:rgba(245,179,36,.35)">
+    <span class="ico" style="margin:0">🏆</span>
+    <span style="flex:1;min-width:220px">
+      <span class="din" style="color:#F5B324">ASÍ SE VE EN EL EVENTO · PANTALLA GIGANTE</span>
+      <h3 style="margin-bottom:6px">COPA <em>EXPERIENCE</em> · TORNEO EN VIVO</h3>
+      <p style="min-height:0;margin-bottom:0">Ranking en tiempo real por escuadrones e individual: cada persona juega desde su teléfono y su puntaje aparece en la pantalla del evento. <b style="color:var(--tx)">Demo con partida simulada en vivo.</b></p>
+    </span>
+    <span class="go" style="background:#F5B324">VER TORNEO →</span>
+  </a>
+</div>
+</div>
+
+<section class="metho"><div class="ctn">
+  <span class="k">METODOLOGÍA INFINITI® · INTEGRADA EN CADA JUEGO</span>
+  <h2>No son minijuegos. Son experiencias.</h2>
+  <p class="sub">Cada juego respeta los 4 pilares de Emotiva — por eso terminan en reflexión, no en "game over".</p>
+  <div class="pil">
+    <div class="pi"><b>I·1</b><h4>Impecabilidad</h4><p>Ritmo, dificultad y estética calibrados nivel a nivel. Un solo archivo, carga instantánea, cero fricción.</p></div>
+    <div class="pi"><b>I·2</b><h4>Inmersión narrativa</h4><p>Cada juego abre con su relato: el brote, el caso, la estación. La acción del jugador ES la historia.</p></div>
+    <div class="pi"><b>I·3</b><h4>Innovación tecnológica</h4><p>Web app táctil que corre en cualquier teléfono al instante — QR en pantalla y todo el equipo jugando.</p></div>
+    <div class="pi"><b>I·4</b><h4>Introspección final</h4><p>Al cerrar, cada juego lanza una pregunta de reflexión al equipo + su puntaje para comparar y conversar.</p></div>
+  </div>
+</div></section>
+
+<section class="uso"><div class="ctn"><div class="box">
+  <h2>¿Dónde encajan en tu operación?</h2>
+  <p>Los juegos se brandean por cliente y se despliegan por link o QR — sin instalar nada.</p>
+  <div class="usos">
+    <span>WARM-UP PRE-EVENTO</span><span>TEAM BUILDING ONLINE</span><span>TORNEOS POR ÁREA</span><span>CAMPAÑAS INTERNAS</span><span>RANKING EN VIVO EN EL EVENTO</span>
+  </div>
+</div></div></section>
+
+<footer>
+  DIGITALS × <b>EMOTIVA</b> · PROTOTIPO 2026 · LAS DINÁMICAS Y NOMBRES SON PROPIEDAD DE EMOTIVA
+</footer>
+
+</body>
+</html>

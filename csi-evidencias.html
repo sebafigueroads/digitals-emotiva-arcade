@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B0A0C">
+<title>CSI · EVIDENCIAS · Emotiva Experience Arcade</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#E01E2E;--rojo-hi:#FF4D5A;--neg:#0B0A0C;--neg2:#141216;--linea:rgba(224,30,46,.18);
+  --tx:#F2EFF0;--tx2:#9A9498;--verde:#37D67A;--ambar:#F5B324;--cian:#3ECBDD;
+  --fa:'Anton',sans-serif;--f:'Archivo',sans-serif;--fm:'Space Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--f);background:var(--neg);color:var(--tx);display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;
+  background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:26px 26px}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;z-index:10;background:rgba(11,10,12,.96);overflow-y:auto}
+.scr.on{display:flex}
+.brand{font-family:var(--fm);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--tx2);margin-bottom:22px}
+.brand b{color:var(--rojo-hi)}
+.ttl{font-family:var(--fa);font-size:clamp(3rem,12vw,6rem);line-height:.9;color:#fff;text-transform:uppercase}
+.ttl span{color:var(--rojo)}
+.story{max-width:440px;color:var(--tx2);font-size:.95rem;line-height:1.6;margin:20px 0 8px}
+.story b{color:var(--tx)}
+.how{font-family:var(--fm);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ambar);margin:10px 0 26px;max-width:420px}
+.cta{font-family:var(--fa);font-size:1.4rem;letter-spacing:.06em;color:var(--neg);background:var(--rojo);border:0;border-radius:14px;padding:16px 38px;cursor:pointer;text-transform:uppercase;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 0 40px rgba(224,30,46,.55)}}
+@media(prefers-reduced-motion:reduce){.cta{animation:none}}
+
+.team-set{margin:4px 0 20px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.team-set input{font-family:var(--fm);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;
+  background:var(--neg2);border:1px solid var(--linea);border-radius:11px;color:var(--tx);padding:11px 16px;width:230px;outline:none}
+.team-set input:focus{border-color:var(--rojo)}
+.sqrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sq{font-family:var(--fm);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);
+  background:transparent;border:1.5px solid var(--linea);border-radius:99px;padding:8px 13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.sq .d{width:9px;height:9px;border-radius:50%}
+.sq.on{color:#fff;border-color:currentColor}
+.sq[data-s="0"].on{color:#FF4D5A}.sq[data-s="1"].on{color:#3ECBDD}.sq[data-s="2"].on{color:#F5B324}.sq[data-s="3"].on{color:#9D6BFF}
+.rank-link{font-family:var(--fm);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#3ECBDD;margin-top:10px;display:inline-block;border-bottom:1px dashed rgba(62,203,221,.4);padding-bottom:2px}
+
+.badge{position:absolute;bottom:18px;font-family:var(--fm);font-size:.6rem;letter-spacing:.2em;color:var(--tx2);text-transform:uppercase}
+.hud{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-family:var(--fm);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;gap:8px;flex-wrap:wrap}
+.hud .it b{color:var(--ambar);font-size:1rem}
+.hud .it.t b{color:var(--rojo-hi)}
+#wrap{flex:1;position:relative;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.big{font-family:var(--fa);font-size:clamp(2.4rem,9vw,4.6rem);color:#fff;text-transform:uppercase;line-height:.95}
+.big span{color:var(--rojo)}
+.score-n{font-family:var(--fa);font-size:4rem;color:var(--ambar)}
+.hi{font-family:var(--fm);font-size:.68rem;letter-spacing:.16em;color:var(--tx2);text-transform:uppercase;margin-bottom:14px}
+.intro-box{background:var(--neg2);border:1px solid var(--linea);border-radius:18px;padding:22px 26px;max-width:440px;margin-top:16px}
+.intro-box .q{font-family:var(--fm);font-size:.64rem;letter-spacing:.2em;color:var(--rojo-hi);text-transform:uppercase;margin-bottom:10px}
+.intro-box p{font-size:1rem;color:var(--tx);line-height:1.5}
+.row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.btn2{font-family:var(--fm);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tx);background:transparent;border:1px solid var(--linea);border-radius:11px;padding:13px 22px;cursor:pointer}
+.btn2:hover{border-color:var(--rojo)}
+.sosp{display:grid;grid-template-columns:1fr;gap:10px;max-width:430px;width:100%;margin-top:16px}
+.so{display:flex;align-items:center;gap:14px;background:var(--neg2);border:1.5px solid var(--linea);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;transition:.18s;color:var(--tx);font-family:var(--f)}
+.so:hover{border-color:var(--rojo)}
+.so .av{font-size:1.9rem;line-height:1}
+.so b{display:block;font-size:1rem}
+.so small{color:var(--tx2);font-size:.8rem;line-height:1.35;display:block}
+.evfound{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.evfound span{font-family:var(--fm);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(245,179,36,.14);color:var(--ambar);border:1px solid rgba(245,179,36,.3);padding:6px 11px;border-radius:99px}
+</style>
+</head>
+<body>
+
+<div class="scr on" id="s-intro">
+  <div class="brand">EMOTIVA <b>EXPERIENCE ARCADE</b> · EXP 02</div>
+  <div class="ttl">CSI<br><span>EVIDENCIAS</span></div>
+  <p class="story">Tres casos, una sala cada uno. Las <b>evidencias están a la vista</b> — pero solo para quien observa de verdad. Encuéntralas todas, arma el caso y <b>señala al responsable</b>.</p>
+  <div class="how">TOCA LOS OBJETOS SOSPECHOSOS EN LA ESCENA · CADA ERROR RESTA TIEMPO · CON LAS EVIDENCIAS, DEDUCE AL RESPONSABLE</div>
+    <div class="team-set">
+    <input id="p-name" maxlength="14" placeholder="TU NOMBRE" autocomplete="off">
+    <div class="sqrow">
+      <button class="sq" data-s="0"><span class="d" style="background:#FF4D5A"></span>ÁGUILAS</button>
+      <button class="sq" data-s="1"><span class="d" style="background:#3ECBDD"></span>PUMAS</button>
+      <button class="sq" data-s="2"><span class="d" style="background:#F5B324"></span>CÓNDORES</button>
+      <button class="sq" data-s="3"><span class="d" style="background:#9D6BFF"></span>LOBOS</button>
+    </div>
+  </div>
+  <button class="cta" id="b-start">ABRIR EL CASO</button>
+  <div class="badge">DIGITALS × EMOTIVA · PROTOTIPO 2026</div>
+</div>
+
+<div class="scr" id="s-caso">
+  <div class="brand">CSI · <b>EVIDENCIAS</b></div>
+  <div class="big" id="caso-t">CASO 1: <span>LA SALA DE REUNIONES</span></div>
+  <p class="story" id="caso-d"></p>
+  <button class="cta" id="b-caso">INSPECCIONAR ESCENA</button>
+</div>
+
+<div class="scr" id="s-deduce">
+  <div class="brand">FASE DE <b>DEDUCCIÓN</b></div>
+  <div class="big" style="font-size:clamp(1.8rem,7vw,3rem)">¿QUIÉN FUE?</div>
+  <div class="evfound" id="ev-list"></div>
+  <div class="sosp" id="sosp"></div>
+</div>
+
+<div class="scr" id="s-fin">
+  <div class="brand">INTROSPECCIÓN · <b>PILAR I·4 DE INFINITI®</b></div>
+  <div class="big" id="fin-t">CASO <span>CERRADO</span></div>
+  <div style="font-family:var(--fm);font-size:.8rem;letter-spacing:.18em;color:var(--tx2);text-transform:uppercase;margin:18px 0 4px">PUNTAJE DETECTIVE</div>
+  <div class="score-n" id="fin-score">0</div>
+  <div class="hi" id="fin-hi">RÉCORD: —</div>
+  <a class="rank-link" href="torneo.html">VER RANKING DEL TORNEO →</a>
+  <div class="intro-box">
+    <div class="q">PREGUNTA PARA EL EQUIPO</div>
+    <p>«Las evidencias estaban a la vista de todos. ¿Qué señales tiene tu equipo frente a los ojos y aún nadie ha querido mirar?»</p>
+  </div>
+  <div class="row">
+    <button class="cta" id="b-again" style="animation:none">JUGAR DE NUEVO</button>
+    <a class="btn2" href="index.html">← VOLVER AL ARCADE</a>
+  </div>
+</div>
+
+<div class="hud">
+  <span class="it">CASO <b id="h-caso">1</b>/3</span>
+  <span class="it">EVIDENCIAS <b id="h-ev">0/5</b></span>
+  <span class="it t">TIEMPO <b id="h-time">60</b></span>
+  <span class="it">PUNTOS <b id="h-pts">0</b></span>
+</div>
+<div id="wrap"><canvas id="cv"></canvas></div>
+
+<script>
+(function(){
+"use strict";
+
+// ── identidad de jugador + ranking compartido (torneo) ──
+var SQUADS=['ÁGUILAS','PUMAS','CÓNDORES','LOBOS'];
+function loadPlayer(){ try{ return JSON.parse(localStorage.getItem('emotiva-player')||'null'); }catch(e){ return null; } }
+function savePlayer(p){ try{ localStorage.setItem('emotiva-player',JSON.stringify(p)); }catch(e){} }
+function pushRank(game,puntos){
+  try{
+    var p=loadPlayer()||{n:'JUGADOR',sq:0};
+    var r=JSON.parse(localStorage.getItem('emotiva-rank')||'[]');
+    r.push({n:p.n,sq:p.sq,g:game,pts:puntos,ts:Date.now()});
+    if(r.length>200) r=r.slice(-200);
+    localStorage.setItem('emotiva-rank',JSON.stringify(r));
+  }catch(e){}
+}
+(function initPlayerUI(){
+  var inp=document.getElementById('p-name'); if(!inp) return;
+  var p=loadPlayer()||{n:'',sq:Math.floor(Math.random()*4)};
+  inp.value=p.n||'';
+  var btns=document.querySelectorAll('.sq');
+  function paint(){ btns.forEach(function(b){ b.classList.toggle('on', parseInt(b.dataset.s)===p.sq); }); }
+  btns.forEach(function(b){ b.onclick=function(){ p.sq=parseInt(b.dataset.s); paint(); savePlayer({n:inp.value.trim()||'JUGADOR',sq:p.sq}); }; });
+  inp.addEventListener('input',function(){ savePlayer({n:inp.value.trim()||'JUGADOR',sq:p.sq}); });
+  paint(); savePlayer({n:inp.value.trim()||'JUGADOR',sq:p.sq});
+})();
+
+var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+var DPR=Math.min(2,window.devicePixelRatio||1), W=0,H=0;
+var caso=0, pts=0, tiempo=60, playing=false, pistas=[], found=0, flashes=[], lupaX=-99, lupaY=-99;
+
+var CASOS=[
+ {t:'CASO 1: <span>LA SALA DE REUNIONES</span>',
+  d:'Alguien filtró la propuesta confidencial antes del pitch. La sala quedó tal como la dejaron anoche. Cinco evidencias esperan al buen observador.',
+  culpable:1, ev:['HUELLA DE TAZA','PENDRIVE','CREDENCIAL','NOTA ARRUGADA','COLILLA'],
+  sosp:[
+   {av:'🧑‍💼', n:'Andrés, Gerente Comercial', d:'No toma café. Trabaja desde casa los jueves.'},
+   {av:'👩‍💻', n:'Carla, Analista Senior', d:'Adicta al café. Perdió su credencial "hace días". Fuma en el balcón.'},
+   {av:'🧑‍🔧', n:'Pedro, Soporte TI', d:'Entrega pendrives a todos. Estuvo de vacaciones toda la semana.'}]},
+ {t:'CASO 2: <span>EL LABORATORIO</span>',
+  d:'La fórmula del prototipo amaneció alterada. El laboratorio estuvo cerrado — o eso dicen. Busca con más cuidado: la escena tiene más ruido.',
+  culpable:0, ev:['GUANTE ROTO','FRASCO ABIERTO','LLAVE MAESTRA','ANTEOJOS','REGISTRO FALSO'],
+  sosp:[
+   {av:'🥼', n:'Dra. Rivas, Jefa de Lab', d:'Única con llave maestra. Usa anteojos. Firmó el registro… dos veces.'},
+   {av:'🧑‍🔬', n:'Tomás, Practicante', d:'No tiene acceso nocturno. Alérgico al látex de los guantes.'},
+   {av:'🧹', n:'Sra. Inés, Aseo', d:'Limpia de día. Jamás toca los frascos: protocolo estricto.'}]},
+ {t:'CASO 3: <span>LA BODEGA CENTRAL</span>',
+  d:'Desapareció el lote completo de premios del evento. La bodega es grande, la luz es mala y el tiempo corre más rápido. Último caso, detective.',
+  culpable:2, ev:['CINTA DE EMBALAJE','GUANTE DE CARGA','TICKET DE PESAJE','CANDADO CORTADO','PLANILLA'],
+  sosp:[
+   {av:'🚛', n:'Raúl, Transportista', d:'Solo entra con supervisor. Su camión pesó igual a la entrada y salida.'},
+   {av:'👷', n:'Marta, Supervisora', d:'Reportó el candado intacto a las 22:00. La planilla dice que salió a las 21:15.'},
+   {av:'🧑‍💼', n:'Diego, Jefe de Bodega', d:'Firmó el pesaje de un camión que "nunca entró". Guantes de carga nuevos en su casillero.'}]}
+];
+
+function resize(){ var w=document.getElementById('wrap'); W=w.clientWidth; H=w.clientHeight;
+  cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); if(playing) generarEscena(); }
+window.addEventListener('resize',function(){ resize(); });
+
+var AC=null;
+function ac(){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} return AC; }
+function bip(f,dur,vol,type){ try{ var a=ac(); if(!a) return; var o=a.createOscillator(),g=a.createGain();
+  o.type=type||'square'; o.frequency.value=f; g.gain.setValueAtTime(vol||.08,a.currentTime);
+  g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+(dur||.12));
+  o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime+(dur||.12)+.02);}catch(e){} }
+
+// escena procedural: muebles de fondo + objetos decoy + 5 pistas
+var muebles=[], decoys=[];
+function rnd(a,b){ return a+Math.random()*(b-a); }
+function generarEscena(){
+  muebles=[]; decoys=[]; pistas=[]; found=0;
+  var m=CASOS[caso];
+  // muebles grandes (rects de fondo)
+  var nm= caso===2?7:5;
+  for(var i=0;i<nm;i++) muebles.push({x:rnd(0,W-120),y:rnd(H*.15,H-140),w:rnd(90,190),h:rnd(60,130),
+    hue: caso===1? 'rgba(62,203,221,.07)' : caso===2? 'rgba(245,179,36,.06)' : 'rgba(224,30,46,.06)'});
+  // decoys (objetos que NO son pistas): más en casos avanzados
+  var nd= 10+caso*6;
+  for(var j=0;j<nd;j++) decoys.push({x:rnd(20,W-20),y:rnd(H*.12,H-24),r:rnd(7,13),a:rnd(0,6.3)});
+  // 5 pistas repartidas evitando bordes
+  for(var k=0;k<5;k++){
+    pistas.push({x:rnd(34,W-34), y:rnd(H*.14,H-34), r: 15-caso*1.5, hallada:false, tipo:k, nombre:m.ev[k]});
+  }
+  document.getElementById('h-ev').textContent='0/5';
+}
+function drawPista(p,t){
+  ctx.save(); ctx.translate(p.x,p.y);
+  if(p.hallada){ ctx.globalAlpha=.95;
+    ctx.strokeStyle='#F5B324'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(0,0,p.r+6+Math.sin(t*3)*1.5,0,7); ctx.stroke(); }
+  ctx.globalAlpha=p.hallada?1:.85;
+  var k=p.tipo;
+  if(k===0){ ctx.strokeStyle='#C9955C'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(0,0,p.r*.7,0,7); ctx.stroke(); }               // huella taza
+  else if(k===1){ ctx.fillStyle='#3ECBDD'; ctx.fillRect(-p.r*.7,-p.r*.35,p.r*1.4,p.r*.7); ctx.fillStyle='#0B0A0C'; ctx.fillRect(p.r*.3,-p.r*.18,p.r*.3,p.r*.36); } // pendrive
+  else if(k===2){ ctx.fillStyle='#F2EFF0'; ctx.fillRect(-p.r*.55,-p.r*.75,p.r*1.1,p.r*1.5); ctx.fillStyle='#E01E2E'; ctx.fillRect(-p.r*.55,-p.r*.75,p.r*1.1,p.r*.44); } // credencial
+  else if(k===3){ ctx.fillStyle='#E7E2DA'; ctx.beginPath();
+    ctx.moveTo(-p.r*.6,0); ctx.lineTo(-p.r*.2,-p.r*.6); ctx.lineTo(p.r*.5,-p.r*.25); ctx.lineTo(p.r*.6,p.r*.4); ctx.lineTo(-p.r*.15,p.r*.6); ctx.closePath(); ctx.fill(); } // nota
+  else { ctx.fillStyle='#D8D3CC'; ctx.fillRect(-p.r*.65,-p.r*.16,p.r*1.3,p.r*.32); ctx.fillStyle='#E01E2E'; ctx.fillRect(p.r*.35,-p.r*.16,p.r*.3,p.r*.32); } // colilla
+  ctx.restore(); ctx.globalAlpha=1;
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  var t=performance.now()/1000;
+  // piso/gradiente
+  var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'rgba(255,255,255,.03)'); g.addColorStop(1,'rgba(224,30,46,.05)');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  muebles.forEach(function(mm){ ctx.fillStyle=mm.hue; ctx.strokeStyle='rgba(242,239,240,.12)';
+    ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(mm.x,mm.y,mm.w,mm.h,8); else ctx.rect(mm.x,mm.y,mm.w,mm.h); ctx.fill(); ctx.stroke(); });
+  decoys.forEach(function(d){ ctx.save(); ctx.translate(d.x,d.y); ctx.rotate(d.a);
+    ctx.strokeStyle='rgba(242,239,240,.22)'; ctx.lineWidth=1.5;
+    ctx.strokeRect(-d.r,-d.r*.6,d.r*2,d.r*1.2); ctx.restore(); });
+  pistas.forEach(function(p){ drawPista(p,t); });
+  // linterna/lupa: viñeta que sigue el último toque (drama visual)
+  if(playing){
+    var vg=ctx.createRadialGradient(lupaX,lupaY,60,lupaX,lupaY,Math.max(W,H)*.75);
+    vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.5)');
+    ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+  }
+  for(var i=flashes.length-1;i>=0;i--){ var f=flashes[i]; f.l-=.03;
+    if(f.l<=0){ flashes.splice(i,1); continue; }
+    ctx.strokeStyle='rgba('+f.col+','+f.l+')'; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.arc(f.x,f.y,(1-f.l)*46+8,0,7); ctx.stroke(); }
+  requestAnimationFrame(draw);
+}
+
+cv.addEventListener('pointerdown',function(e){
+  if(!playing) return;
+  var b=cv.getBoundingClientRect(), x=e.clientX-b.left, y=e.clientY-b.top;
+  lupaX=x; lupaY=y;
+  for(var i=0;i<pistas.length;i++){ var p=pistas[i];
+    if(!p.hallada && Math.hypot(x-p.x,y-p.y)<p.r+16){
+      p.hallada=true; found++; pts+=100; flashes.push({x:p.x,y:p.y,l:1,col:'245,179,36'});
+      bip(660,.12,.1,'sine'); setTimeout(function(){bip(880,.1,.08,'sine');},90);
+      document.getElementById('h-ev').textContent=found+'/5';
+      document.getElementById('h-pts').textContent=pts;
+      if(found===5){ playing=false; setTimeout(deduccion,700); }
+      return;
+    } }
+  // fallo: -3s
+  tiempo=Math.max(0,tiempo-3); flashes.push({x:x,y:y,l:1,col:'224,30,46'}); bip(140,.12,.08,'sawtooth');
+});
+
+var timerInt=null;
+function startTimer(){
+  clearInterval(timerInt);
+  timerInt=setInterval(function(){
+    if(!playing) return;
+    tiempo--; document.getElementById('h-time').textContent=tiempo;
+    if(tiempo<=0){ playing=false; clearInterval(timerInt); deduccion(); }
+  },1000);
+}
+
+function deduccion(){
+  clearInterval(timerInt);
+  pts+=tiempo*5; document.getElementById('h-pts').textContent=pts;
+  var m=CASOS[caso];
+  var ev=document.getElementById('ev-list'); ev.innerHTML='';
+  pistas.forEach(function(p){ if(p.hallada){ var s=document.createElement('span'); s.textContent=p.nombre; ev.appendChild(s); } });
+  if(!pistas.some(function(p){return p.hallada;})){ var s0=document.createElement('span'); s0.textContent='SIN EVIDENCIAS — DEDUCE A CIEGAS'; ev.appendChild(s0); }
+  var box=document.getElementById('sosp'); box.innerHTML='';
+  m.sosp.forEach(function(s,i){
+    var d=document.createElement('button'); d.className='so';
+    d.innerHTML='<span class="av">'+s.av+'</span><span><b>'+s.n+'</b><small>'+s.d+'</small></span>';
+    d.onclick=function(){ elegir(i); };
+    box.appendChild(d);
+  });
+  show('s-deduce');
+}
+function elegir(i){
+  var m=CASOS[caso];
+  if(i===m.culpable){ pts+=300; bip(660,.15,.1,'sine'); setTimeout(function(){bip(990,.2,.1,'sine');},120); }
+  else { bip(120,.3,.1,'sawtooth'); }
+  document.getElementById('h-pts').textContent=pts;
+  caso++;
+  if(caso<3){
+    var c=CASOS[caso];
+    document.getElementById('caso-t').innerHTML=c.t;
+    document.getElementById('caso-d').innerHTML=(i===CASOS[caso-1].culpable?'✅ <b style="color:#37D67A">Deducción correcta (+300).</b> ':'❌ <b style="color:#FF4D5A">No era esa persona.</b> ')+c.d;
+    show('s-caso');
+  } else { fin(i===CASOS[2].culpable); }
+}
+function fin(){
+  var key='emotiva-csi-hi', hi=0;
+  try{ hi=parseInt(localStorage.getItem(key)||'0'); if(pts>hi){ hi=pts; localStorage.setItem(key,String(hi)); } }catch(e){}
+  pushRank("csi",pts);
+  document.getElementById('fin-t').innerHTML = pts>=1500?'DETECTIVE <span>LEGENDARIO</span>' : pts>=900?'CASO <span>CERRADO</span>' : 'EL CASO SIGUE <span>ABIERTO</span>';
+  document.getElementById('fin-score').textContent=pts;
+  document.getElementById('fin-hi').textContent='RÉCORD: '+hi;
+  show('s-fin');
+}
+
+function show(id){ document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('on');});
+  if(id) document.getElementById(id).classList.add('on'); }
+function empezarCaso(){
+  resize(); generarEscena();
+  tiempo = 60-caso*8;
+  document.getElementById('h-caso').textContent=caso+1;
+  document.getElementById('h-time').textContent=tiempo;
+  lupaX=W/2; lupaY=H/2;
+  show(null); playing=true; startTimer(); bip(440,.12,.09,'sine');
+}
+document.getElementById('b-start').onclick=function(){ ac(); caso=0; pts=0;
+  var c=CASOS[0]; document.getElementById('caso-t').innerHTML=c.t; document.getElementById('caso-d').innerHTML=c.d;
+  document.getElementById('h-pts').textContent=0; show('s-caso'); };
+document.getElementById('b-caso').onclick=empezarCaso;
+document.getElementById('b-again').onclick=function(){ caso=0; pts=0;
+  var c=CASOS[0]; document.getElementById('caso-t').innerHTML=c.t; document.getElementById('caso-d').innerHTML=c.d;
+  document.getElementById('h-pts').textContent=0; show('s-caso'); };
+document.addEventListener('keydown',function(e){ if(e.key===' '||e.key==='Enter'){ var on=document.querySelector('.scr.on');
+  if(on){ var b=on.querySelector('.cta'); if(b) b.click(); } } });
+
+resize(); requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
